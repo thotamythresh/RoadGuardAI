@@ -3,7 +3,7 @@
 
   const STORAGE_KEY_API = "roadguardai_api_base_v2";
   const STORAGE_KEY_EMERGENCY_CONTACT = "roadguardai_emergency_contact_v1";
-  const DEFAULT_BACKEND_URL = "http://127.0.0.1:5000";
+  const DEFAULT_BACKEND_URL = "https://road-guard-ai-one.vercel.app";
 
   const PAGE_META = {
     dashboard: {
