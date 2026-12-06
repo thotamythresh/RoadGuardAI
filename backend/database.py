@@ -5,16 +5,14 @@ from pathlib import Path
 
 import mysql.connector
 from mysql.connector import Error
+from dotenv import load_dotenv
 
-
-###
-DB_HOST = "127.0.0.1"
-DB_USER = "root"
-DB_PASSWORD = "abmnyurdy0412"
-DB_NAME = "roadguardai"
-DB_PORT = 3306
-
-###
+load_dotenv(Path(__file__).with_name(".env"))
+DB_HOST = os.getenv("DB_HOST", "127.0.0.1")
+DB_USER = os.getenv("DB_USER", "root")
+DB_PASSWORD = os.getenv("DB_PASSWORD", "")
+DB_NAME = os.getenv("DB_NAME", "roadguardai")
+DB_PORT = int(os.getenv("DB_PORT", "3306"))
 
 logger = logging.getLogger(__name__)
 _schema_initialized = False
@@ -112,9 +110,8 @@ _SCHEMA_STATEMENTS = (
 )
 
 def _connect_to_database():
-
-    if DB_PASSWORD == "YOUR_MYSQL_ROOT_PASSWORD":
-        raise ValueError("Please configure your MySQL password in database.py")
+    if not DB_PASSWORD:
+        raise ValueError("Please configure DB_PASSWORD in backend/.env")
 
     options = {
         "host": DB_HOST,
