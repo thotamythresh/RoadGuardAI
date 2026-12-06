@@ -1,0 +1,12 @@
+
+fastapi
+uvicorn[standard]
+pandas
+scikit-learn
+joblib
+pydantic
+pymysql
+mysql-connector-python
+python-dotenv
+argon2-cffi
+email-validator
