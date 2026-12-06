@@ -36,6 +36,18 @@ python -m http.server 5500 --bind 127.0.0.1
 
 Open <http://127.0.0.1:5500>.
 
+## Deploy for free on Render
+
+The `render.yaml` Blueprint deploys the frontend and FastAPI backend together as a free web service. The app also needs a reachable MySQL 8-compatible database; Render's free PostgreSQL database and some MySQL-compatible services do not support this project's schema collations.
+
+1. Push this project to a GitHub repository.
+2. Create a MySQL 8-compatible database that supports `utf8mb4_0900_as_ci`, and allow connections from Render. Oracle MySQL HeatWave Always Free is one possible no-cost option; availability and account requirements vary.
+3. In Render, choose **New → Blueprint**, connect the GitHub repository, and deploy the `render.yaml` Blueprint.
+4. In the Render service's environment settings, provide `DB_HOST`, `DB_USER`, `DB_PASSWORD`, `DB_NAME`, and `DB_PORT` from the database provider. Ensure the database and application user have the permissions needed to create tables and indexes. Keep credentials in Render's environment settings, never in the repository.
+5. Redeploy after setting the database variables. Render shows the public HTTPS URL when the service is live.
+
+The free web service sleeps after inactivity and can take about a minute to wake. The hotspot map is unavailable unless `US_Accidents_Last_3_Years.csv` is present; that dataset is intentionally excluded from Git because of its size.
+
 ## Authentication
 
 - Register an account from the sign-in screen; passwords must be at least 12 characters.
